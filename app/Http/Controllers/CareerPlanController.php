@@ -71,6 +71,10 @@ class CareerPlanController extends Controller
                 return redirect()->route('skills.index')->with('status', $e->getMessage());
             }
 
+            if (in_array($e->getCode(), [409, 429], true)) {
+                return redirect()->route('career-plan.processing')->with('status', $e->getMessage());
+            }
+
             throw $e;
         }
     }

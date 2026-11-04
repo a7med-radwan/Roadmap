@@ -30,11 +30,15 @@ Route::middleware('auth')->group(function () {
     // Career Gap Analysis Plan
     Route::get('/career-plan', [CareerPlanController::class, 'index'])->name('career-plan.index');
     Route::get('/career-plan/processing', [CareerPlanController::class, 'processing'])->name('career-plan.processing');
-    Route::post('/career-plan/generate', [CareerPlanController::class, 'generate'])->name('career-plan.generate');
+    Route::post('/career-plan/generate', [CareerPlanController::class, 'generate'])
+        ->middleware('throttle:career-plan-generation')
+        ->name('career-plan.generate');
     Route::patch('/career-plan/{careerPlan}/complete', [CareerPlanController::class, 'complete'])->name('career-plan.complete');
     Route::get('/career-plan/missing-skills', [CareerPlanController::class, 'missingSkills'])->name('career-plan.missing-skills');
 
     // AI Tools Routes
-    Route::put('/profile/optimize-bio', [ProfileController::class, 'optimizeBio'])->name('profile.optimize-bio');
+    Route::put('/profile/optimize-bio', [ProfileController::class, 'optimizeBio'])
+        ->middleware('throttle:ai-bio-optimizer')
+        ->name('profile.optimize-bio');
     Route::get('/career-plan/interview-questions', [CareerPlanController::class, 'interviewQuestions'])->name('career-plan.interview-questions');
 });

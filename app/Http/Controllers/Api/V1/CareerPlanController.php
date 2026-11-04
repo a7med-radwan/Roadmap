@@ -24,7 +24,7 @@ class CareerPlanController extends Controller
                 'career_plan' => $careerPlan,
             ], 202);
         } catch (\Exception $e) {
-            $statusCode = in_array($e->getCode(), [400, 401]) ? $e->getCode() : 500;
+            $statusCode = in_array($e->getCode(), [400, 401, 409, 429], true) ? $e->getCode() : 500;
             return response()->json(['message' => $e->getMessage()], $statusCode);
         }
     }
