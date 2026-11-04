@@ -3,7 +3,7 @@
 | البند | التفاصيل |
 |---|---|
 | **المشروع** | Gaply: منصة ذكاء اصطناعي لتحليل الفجوة المهنية وتوليد خطط التطوير المهني |
-| **مستودع المشروع** | [github.com/a7med-radwan/Roadmap](https://github.com/a7med-radwan/Roadmap.git) |
+| **مستودع المشروع** | [github.com/a7med-radwan/Gaply](https://github.com/a7med-radwan/Gaply.git) |
 | **عدد المسائل المطبّقة** | 5 مسائل |
 
 ---
